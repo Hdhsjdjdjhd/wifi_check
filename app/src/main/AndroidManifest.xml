@@ -20,14 +20,6 @@
         android:theme="@style/Theme.MyApplication"
         android:usesCleartextTraffic="true">
         <receiver
-            android:name=".WifiConnectReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.example.ACTION_WIFI_CONNECTED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
             android:name=".BootReceiver"
             android:exported="true">
             <intent-filter>

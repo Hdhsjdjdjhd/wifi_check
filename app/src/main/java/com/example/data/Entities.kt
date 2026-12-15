@@ -12,7 +12,10 @@ data class ConfigEntity(
     val password: String = "",
     val includeTimestamp: Boolean = false,
     val timestampFieldName: String = "a",
-    val isServiceEnabled: Boolean = false
+    val isServiceEnabled: Boolean = false,
+    val targetGatewayIp: String = "",
+    val captivePortalOnly: Boolean = false,
+    val sessionKeepAliveEnabled: Boolean = false
 )
 
 @Entity(tableName = "post_fields")

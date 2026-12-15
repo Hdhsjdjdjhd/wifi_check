@@ -22,6 +22,9 @@ class MainActivity : ComponentActivity() {
         val db = AppDatabase.getDatabase(this)
         val repository = AppRepository(db)
         val settingsManager = SettingsManager.getInstance(this)
+        if (settingsManager.loadConfig().isServiceEnabled) {
+            WifiLoginManager.setServiceEnabled(this, true)
+        }
 
         setContent {
             MyApplicationTheme {
@@ -29,7 +32,7 @@ class MainActivity : ComponentActivity() {
                     factory = object : ViewModelProvider.Factory {
                         @Suppress("UNCHECKED_CAST")
                         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                            return MainViewModel(repository, settingsManager) as T
+                            return MainViewModel(applicationContext, repository, settingsManager) as T
                         }
                     }
                 )

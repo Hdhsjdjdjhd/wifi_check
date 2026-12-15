@@ -44,7 +44,13 @@ class AutoLoginTileService : TileService() {
             }
             tile.icon = Icon.createWithResource(context, R.drawable.ic_qs_tile)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                tile.subtitle = if (config.isServiceEnabled) "Active" else "Inactive"
+                val targetGateway = WifiNetworkHelper.normalizeGatewayIp(config.targetGatewayIp)
+                tile.subtitle = when {
+                    config.isServiceEnabled && targetGateway.isNotEmpty() -> targetGateway
+                    config.isServiceEnabled && config.captivePortalOnly -> "Captive Portal"
+                    config.isServiceEnabled -> "Any Wi-Fi"
+                    else -> "Inactive"
+                }
             }
             tile.updateTile()
         }

@@ -50,7 +50,10 @@ class SettingsManager private constructor(context: Context) {
             password = sharedPreferences.getString("password", "") ?: "",
             includeTimestamp = sharedPreferences.getBoolean("includeTimestamp", false),
             timestampFieldName = sharedPreferences.getString("timestampFieldName", "a") ?: "a",
-            isServiceEnabled = sharedPreferences.getBoolean("isServiceEnabled", false)
+            isServiceEnabled = sharedPreferences.getBoolean("isServiceEnabled", false),
+            targetGatewayIp = sharedPreferences.getString("targetGatewayIp", "") ?: "",
+            captivePortalOnly = sharedPreferences.getBoolean("captivePortalOnly", false),
+            sessionKeepAliveEnabled = sharedPreferences.getBoolean("sessionKeepAliveEnabled", false)
         )
     }
 
@@ -62,6 +65,9 @@ class SettingsManager private constructor(context: Context) {
             .putBoolean("includeTimestamp", config.includeTimestamp)
             .putString("timestampFieldName", config.timestampFieldName)
             .putBoolean("isServiceEnabled", config.isServiceEnabled)
+            .putString("targetGatewayIp", config.targetGatewayIp)
+            .putBoolean("captivePortalOnly", config.captivePortalOnly)
+            .putBoolean("sessionKeepAliveEnabled", config.sessionKeepAliveEnabled)
             .apply()
         _configState.value = config
     }
